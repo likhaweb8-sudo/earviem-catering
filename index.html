@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earviem's Catering Services | Valenzuela</title>
+  <meta name="description" content="Earviem's Catering Services — Premium catering for weddings, birthdays, corporate events, and all celebrations in Valenzuela and Metro Manila." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Playfair+Display+SC:wght@400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   '#DC2626',
+            secondary: '#F87171',
+            cta:       '#CA8A04',
+            cream:     '#FEF2F2',
+            dark:      '#450A0A',
+            gold:      '#CA8A04',
+            'gold-light': '#FEF3C7',
+          },
+          fontFamily: {
+            heading: ['"Playfair Display SC"', 'serif'],
+            body:    ['Karla', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Karla', sans-serif; }
+    h1, h2, h3 { font-family: 'Playfair Display SC', serif; }
+
+    /* Nav blur */
+    .nav-glass {
+      background: rgba(254, 242, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Hero overlay */
+    .hero-overlay {
+      background: linear-gradient(
+        135deg,
+        rgba(69, 10, 10, 0.72) 0%,
+        rgba(220, 38, 38, 0.45) 60%,
+        rgba(202, 138, 4, 0.30) 100%
+      );
+    }
+
+    /* Section divider wave */
+    .wave-top {
+      clip-path: ellipse(100% 60% at 50% 100%);
+    }
+
+    /* Card hover lift */
+    .card-lift {
+      transition: transform 250ms ease, box-shadow 250ms ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(220, 38, 38, 0.15);
+    }
+
+    /* Gallery zoom */
+    .gallery-img {
+      transition: transform 300ms ease;
+    }
+    .gallery-img:hover { transform: scale(1.06); }
+
+    /* Smooth button */
+    .btn-primary {
+      background: #DC2626;
+      color: white;
+      transition: background 200ms ease, transform 150ms ease;
+    }
+    .btn-primary:hover { background: #B91C1C; transform: translateY(-2px); }
+
+    .btn-gold {
+      background: #CA8A04;
+      color: white;
+      transition: background 200ms ease, transform 150ms ease;
+    }
+    .btn-gold:hover { background: #A16207; transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 2px solid #DC2626;
+      color: #DC2626;
+      transition: all 200ms ease;
+    }
+    .btn-outline:hover { background: #DC2626; color: white; transform: translateY(-2px); }
+
+    /* Testimonial card */
+    .testimonial-card {
+      transition: box-shadow 250ms ease;
+    }
+    .testimonial-card:hover {
+      box-shadow: 0 12px 32px rgba(220, 38, 38, 0.12);
+    }
+
+    /* Scroll indicator */
+    @keyframes bounce-down {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+    .bounce-arrow { animation: bounce-down 1.6s infinite; }
+
+    /* Fade in on scroll */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in, .card-lift, .gallery-img, .btn-primary, .btn-gold, .btn-outline { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-dark antialiased">
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar" class="fixed top-3 left-4 right-4 z-50 nav-glass rounded-2xl shadow-lg border border-red-100 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-2 cursor-pointer group">
+        <img src="logo.jpg" alt="Earviem's Catering Services logo" class="w-10 h-10 rounded-full object-cover border-2 border-primary shadow-sm flex-shrink-0" />
+        <div>
+          <div class="font-heading text-sm font-bold text-dark leading-none">Earviem's</div>
+          <div class="text-xs text-primary font-medium leading-none">Catering Services</div>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-dark">
+        <li><a href="#about" class="hover:text-primary transition-colors duration-200 cursor-pointer">About</a></li>
+        <li><a href="#services" class="hover:text-primary transition-colors duration-200 cursor-pointer">Services</a></li>
+        <li><a href="#packages" class="hover:text-primary transition-colors duration-200 cursor-pointer">Packages</a></li>
+        <li><a href="#gallery" class="hover:text-primary transition-colors duration-200 cursor-pointer">Gallery</a></li>
+        <li><a href="#testimonials" class="hover:text-primary transition-colors duration-200 cursor-pointer">Reviews</a></li>
+        <li><a href="#contact" class="btn-gold px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer">Book Now</a></li>
+      </ul>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 cursor-pointer" aria-label="Toggle menu" aria-expanded="false">
+        <span class="w-5 h-0.5 bg-dark transition-all duration-200" id="bar1"></span>
+        <span class="w-5 h-0.5 bg-dark transition-all duration-200" id="bar2"></span>
+        <span class="w-5 h-0.5 bg-dark transition-all duration-200" id="bar3"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden px-5 pb-5">
+      <ul class="flex flex-col gap-4 text-sm font-medium text-dark pt-4 border-t border-red-100">
+        <li><a href="#about" class="hover:text-primary transition-colors cursor-pointer block" onclick="closeMobile()">About</a></li>
+        <li><a href="#services" class="hover:text-primary transition-colors cursor-pointer block" onclick="closeMobile()">Services</a></li>
+        <li><a href="#packages" class="hover:text-primary transition-colors cursor-pointer block" onclick="closeMobile()">Packages</a></li>
+        <li><a href="#gallery" class="hover:text-primary transition-colors cursor-pointer block" onclick="closeMobile()">Gallery</a></li>
+        <li><a href="#testimonials" class="hover:text-primary transition-colors cursor-pointer block" onclick="closeMobile()">Reviews</a></li>
+        <li><a href="#contact" class="btn-gold px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer text-center block" onclick="closeMobile()">Book Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1555244162-803834f70033?w=1600&q=80"
+        alt="Elegant catering spread with beautifully plated food"
+        class="w-full h-full object-cover"
+        loading="eager"
+      />
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center pt-24">
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/30 rounded-full px-4 py-2 mb-6">
+        <div class="w-2 h-2 bg-gold rounded-full animate-pulse"></div>
+        <span class="text-white/90 text-sm font-medium">Valenzuela's Premier Catering</span>
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+        Every Bite,<br/>
+        <span class="text-gold">A Memory</span>
+      </h1>
+
+      <p class="text-white/85 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+        From intimate gatherings to grand celebrations — Earviem's Catering Services brings exceptional food and flawless service to every event in Valenzuela and beyond.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contact" class="btn-gold px-8 py-4 rounded-2xl text-base font-semibold cursor-pointer inline-block">
+          Book Your Event
+        </a>
+        <a href="#packages" class="btn-outline px-8 py-4 rounded-2xl text-base font-semibold cursor-pointer inline-block border-white text-white hover:bg-white hover:text-dark">
+          View Packages
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="mt-16 grid grid-cols-3 gap-6 max-w-lg mx-auto">
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold font-heading">500+</div>
+          <div class="text-white/75 text-sm mt-1">Events Served</div>
+        </div>
+        <div class="text-center border-x border-white/20">
+          <div class="text-3xl font-bold text-gold font-heading">10+</div>
+          <div class="text-white/75 text-sm mt-1">Years Experience</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-gold font-heading">100%</div>
+          <div class="text-white/75 text-sm mt-1">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 bounce-arrow">
+      <svg class="w-6 h-6 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <!-- Image collage -->
+        <div class="relative fade-in">
+          <div class="grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Elegantly plated dish" class="rounded-2xl w-full h-56 object-cover shadow-lg" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=80" alt="Chef preparing food" class="rounded-2xl w-full h-56 object-cover shadow-lg mt-8" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?w=400&q=80" alt="Catering buffet setup" class="rounded-2xl w-full h-56 object-cover shadow-lg -mt-8" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=400&q=80" alt="Wedding reception table" class="rounded-2xl w-full h-56 object-cover shadow-lg" loading="lazy" />
+          </div>
+          <!-- Floating badge -->
+          <div class="absolute -bottom-4 -right-4 bg-primary text-white rounded-2xl px-6 py-4 shadow-xl">
+            <div class="font-heading text-2xl font-bold">10+</div>
+            <div class="text-sm text-red-200">Years of Excellence</div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="fade-in">
+          <span class="text-primary text-sm font-semibold uppercase tracking-widest">Our Story</span>
+          <h2 class="text-4xl md:text-5xl font-bold text-dark mt-3 mb-6 leading-tight">
+            Crafted With<br/><span class="text-primary">Heart & Flavor</span>
+          </h2>
+          <p class="text-gray-600 text-lg leading-relaxed mb-5">
+            Earviem's Catering Services was born from a deep love of Filipino hospitality and the art of bringing people together through food. Based in Valenzuela, we have been serving Metro Manila with passion and pride for over a decade.
+          </p>
+          <p class="text-gray-600 leading-relaxed mb-8">
+            Every event we cater is treated as our own celebration. From the first consultation to the last plate, our dedicated team ensures your guests leave with full stomachs and beautiful memories.
+          </p>
+
+          <div class="grid grid-cols-2 gap-5 mb-8">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-dark text-sm">Fresh Ingredients</div>
+                <div class="text-gray-500 text-xs mt-0.5">Locally sourced, daily fresh</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-dark text-sm">Expert Team</div>
+                <div class="text-gray-500 text-xs mt-0.5">Trained & professional staff</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-dark text-sm">On-Time Delivery</div>
+                <div class="text-gray-500 text-xs mt-0.5">Always prompt & reliable</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-dark text-sm">Made With Love</div>
+                <div class="text-gray-500 text-xs mt-0.5">Every dish, every time</div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn-primary px-8 py-4 rounded-2xl font-semibold inline-block cursor-pointer">
+            Get a Free Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section id="services" class="py-24 bg-cream">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in">
+        <span class="text-primary text-sm font-semibold uppercase tracking-widest">What We Offer</span>
+        <h2 class="text-4xl md:text-5xl font-bold text-dark mt-3 mb-4">
+          We Cater <span class="text-primary">Every Occasion</span>
+        </h2>
+        <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+          From intimate family dinners to grand corporate affairs — no event is too big or too small for Earviem's.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Service Cards -->
+        <div class="bg-white rounded-3xl overflow-hidden card-lift cursor-pointer fade-in">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80" alt="Wedding catering" class="gallery-img w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-2">Weddings & Receptions</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">Make your special day unforgettable with our elegant wedding catering. From cocktail hour to reception dinner, we handle it all.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl overflow-hidden card-lift cursor-pointer fade-in">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80" alt="Birthday celebration catering" class="gallery-img w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-2">Birthdays & Debut</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">Celebrate life's milestones with a feast! We create personalized menus for birthdays, debuts, and family reunions.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl overflow-hidden card-lift cursor-pointer fade-in">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80" alt="Corporate event catering" class="gallery-img w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-2">Corporate Events</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">Impress clients and reward teams with our professional corporate catering. Seminars, conferences, office parties — covered.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl overflow-hidden card-lift cursor-pointer fade-in">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1561049933-c8fbef47b329?w=600&q=80" alt="Baptism and christening catering" class="gallery-img w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-2">Baptisms & Christenings</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">Welcome new blessings with a beautiful spread. We make every christening reception warm, joyful, and delicious.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl overflow-hidden card-lift cursor-pointer fade-in">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Fiesta and town celebration catering" class="gallery-img w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-2">Fiestas & Reunions</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">Nothing brings Filipinos together like great food. Let us handle your fiesta or reunion with traditional recipes done right.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl overflow-hidden card-lift cursor-pointer fade-in">
+          <div class="h-48 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Lechon and Filipino special dishes" class="gallery-img w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-dark mb-2">Special Orders</h3>
+            <p class="text-gray-500 text-sm leading-relaxed">Craving lechon, kare-kare, or a full Filipino feast? We take special food orders for small groups and family occasions too.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PACKAGES ===== -->
+  <section id="packages" class="py-24 bg-dark relative overflow-hidden">
+    <!-- Background decoration -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-10 left-10 w-64 h-64 bg-primary rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 right-10 w-64 h-64 bg-gold rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in">
+        <span class="text-gold text-sm font-semibold uppercase tracking-widest">Pricing</span>
+        <h2 class="text-4xl md:text-5xl font-bold text-white mt-3 mb-4">
+          Choose Your <span class="text-gold">Package</span>
+        </h2>
+        <p class="text-white/70 text-lg max-w-2xl mx-auto">
+          Flexible packages tailored to your budget and guest count. All prices are per person.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Basic -->
+        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-3xl p-8 fade-in card-lift cursor-pointer">
+          <div class="mb-6">
+            <span class="text-white/60 text-sm font-medium uppercase tracking-wide">Classic</span>
+            <div class="text-4xl font-bold text-white mt-2">₱350<span class="text-white/60 text-lg font-normal">/pax</span></div>
+            <div class="text-white/50 text-xs mt-1">Minimum 50 persons</div>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-white/80 text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              3 Main Dishes
+            </li>
+            <li class="flex items-center gap-3 text-white/80 text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              1 Pasta or Rice
+            </li>
+            <li class="flex items-center gap-3 text-white/80 text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              1 Dessert
+            </li>
+            <li class="flex items-center gap-3 text-white/80 text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              Chafing Dishes & Utensils
+            </li>
+            <li class="flex items-center gap-3 text-white/80 text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              2 Service Staff
+            </li>
+          </ul>
+          <a href="#contact" class="btn-outline border-white text-white hover:bg-white hover:text-dark w-full py-3 rounded-2xl text-sm font-semibold text-center block cursor-pointer">
+            Get a Quote
+          </a>
+        </div>
+
+        <!-- Standard (Featured) -->
+        <div class="bg-primary border-2 border-gold rounded-3xl p-8 relative fade-in card-lift cursor-pointer">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold text-white text-xs font-bold px-4 py-1.5 rounded-full">
+            MOST POPULAR
+          </div>
+          <div class="mb-6">
+            <span class="text-red-200 text-sm font-medium uppercase tracking-wide">Premium</span>
+            <div class="text-4xl font-bold text-white mt-2">₱550<span class="text-red-200 text-lg font-normal">/pax</span></div>
+            <div class="text-red-200 text-xs mt-1">Minimum 50 persons</div>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-white text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              5 Main Dishes
+            </li>
+            <li class="flex items-center gap-3 text-white text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              Pasta + Steamed Rice
+            </li>
+            <li class="flex items-center gap-3 text-white text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              2 Desserts + Drinks Station
+            </li>
+            <li class="flex items-center gap-3 text-white text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              Full Setup & Cleanup
+            </li>
+            <li class="flex items-center gap-3 text-white text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              4 Service Staff
+            </li>
+            <li class="flex items-center gap-3 text-white text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              Free Menu Consultation
+            </li>
+          </ul>
+          <a href="#contact" class="btn-gold w-full py-3 rounded-2xl text-sm font-semibold text-center block cursor-pointer">
+            Book This Package
+          </a>
+        </div>
+
+        <!-- Grand -->
+        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-3xl p-8 fade-in card-lift cursor-pointer">
+          <div class="mb-6">
+            <span class="text-white/60 text-sm font-medium uppercase tracking-wide">Grand</span>
+            <div class="text-4xl font-bold text-white mt-2">₱850<span class="text-white/60 text-lg font-normal">/pax</span></div>
+            <div class="text-white/50 text-xs mt-1">Minimum 100 persons</div>
+          </div>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-white/80 text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              8+ Premium Dishes
+            </li>
+            <li class="flex items-center gap-3 text-white/80 text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              Lechon Centerpiece
+            </li>
+            <li class="flex items-center gap-3 text-white/80 text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              Dessert Buffet + Open Bar
+            </li>
+            <li class="flex items-center gap-3 text-white/80 text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              Elegant Table Setup
+            </li>
+            <li class="flex items-center gap-3 text-white/80 text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              8 Service Staff + Captain
+            </li>
+            <li class="flex items-center gap-3 text-white/80 text-sm">
+              <svg class="w-4 h-4 text-gold flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+              VIP Event Coordination
+            </li>
+          </ul>
+          <a href="#contact" class="btn-outline border-white text-white hover:bg-white hover:text-dark w-full py-3 rounded-2xl text-sm font-semibold text-center block cursor-pointer">
+            Get a Quote
+          </a>
+        </div>
+      </div>
+
+      <p class="text-center text-white/50 text-sm mt-8">* Prices are estimates. Final pricing depends on menu selection, location, and number of guests. Contact us for a personalized quote.</p>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in">
+        <span class="text-primary text-sm font-semibold uppercase tracking-widest">Our Work</span>
+        <h2 class="text-4xl md:text-5xl font-bold text-dark mt-3 mb-4">
+          A Feast for <span class="text-primary">the Eyes</span>
+        </h2>
+        <p class="text-gray-600 text-lg max-w-xl mx-auto">
+          Browse our gallery of stunning events and mouth-watering dishes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 fade-in">
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/487383329_1156125069861364_8920821240730906751_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/487449126_1156110279862843_600893532034225420_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/528340425_1266931192114084_6610412341453255148_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/534168414_1275337104606826_4863473511148768541_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/535386464_1285718613568675_7945123372722724166_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/536268397_1281201074020429_8244337608972023484_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/540449525_1287739920033211_5331642247403724808_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/594075089_1375387351268467_1125887694082752009_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/595505639_1379186204221915_7453660502133399475_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/598355348_1383819500425252_3534669413142331438_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/599005596_1384149710392231_5306052817828151671_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/604618903_1390986956375173_3899197449812642664_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/614201679_1407185454755323_2955678988078843313_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/616820330_1413115207495681_1363492620649767765_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/623010426_1424157779724757_8743941769107742535_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/625854519_1430198765787325_4006959885811604609_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/633527041_1438780504929151_3240093458015715319_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="overflow-hidden rounded-2xl aspect-square cursor-pointer">
+          <img src="gallery/641428649_1450992013708000_1819944274838763349_n.jpg" alt="Earviem's catering event" class="gallery-img w-full h-full object-cover" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="https://www.facebook.com/bienhernandez1030" target="_blank" rel="noopener noreferrer" class="btn-outline px-8 py-4 rounded-2xl font-semibold inline-flex items-center gap-3 cursor-pointer">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          See More on Facebook
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section id="testimonials" class="py-24 bg-cream">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16 fade-in">
+        <span class="text-primary text-sm font-semibold uppercase tracking-widest">Client Reviews</span>
+        <h2 class="text-4xl md:text-5xl font-bold text-dark mt-3 mb-4">
+          What Our <span class="text-primary">Clients Say</span>
+        </h2>
+        <div class="flex items-center justify-center gap-1 mt-4">
+          <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+          <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+          <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+          <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+          <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>
+          <span class="ml-2 text-gray-500 text-sm">5.0 average rating</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Richard Cabral -->
+        <div class="bg-white rounded-3xl p-8 testimonial-card fade-in">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <span class="ml-auto">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" aria-label="Google review" fill="none"><path d="M21.805 10.023H12v4h5.617c-.52 2.476-2.71 4-5.617 4a6 6 0 1 1 3.834-10.613l2.895-2.895A10 10 0 1 0 12 22c5.523 0 10-4.477 10-10 0-.663-.065-1.31-.195-1.977z" fill="#4285F4"/><path d="M3.153 7.345l3.286 2.41A6.001 6.001 0 0 1 12 6c1.453 0 2.776.52 3.796 1.373l2.895-2.895A10 10 0 0 0 3.153 7.345z" fill="#EA4335"/><path d="M12 22c2.573 0 4.93-.964 6.705-2.54l-3.097-2.619A6 6 0 0 1 12 18a5.999 5.999 0 0 1-5.617-3.977L3.07 16.453A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M21.805 10.023H12v4h5.617a6.02 6.02 0 0 1-2.009 2.818l3.097 2.619C20.267 17.793 22 15.133 22 12c0-.663-.065-1.31-.195-1.977z" fill="#FBBC05"/></svg>
+            </span>
+          </div>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            "Budget wise by getting this catering service. Foods are cook deliciously and have many to choose from different authentic style."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">RC</div>
+            <div>
+              <div class="font-semibold text-dark text-sm">Richard Cabral</div>
+              <div class="text-gray-400 text-xs">Local Guide · Google Maps</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tina Ore -->
+        <div class="bg-white rounded-3xl p-8 testimonial-card fade-in">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <span class="ml-auto">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" aria-label="Google review" fill="none"><path d="M21.805 10.023H12v4h5.617c-.52 2.476-2.71 4-5.617 4a6 6 0 1 1 3.834-10.613l2.895-2.895A10 10 0 1 0 12 22c5.523 0 10-4.477 10-10 0-.663-.065-1.31-.195-1.977z" fill="#4285F4"/><path d="M3.153 7.345l3.286 2.41A6.001 6.001 0 0 1 12 6c1.453 0 2.776.52 3.796 1.373l2.895-2.895A10 10 0 0 0 3.153 7.345z" fill="#EA4335"/><path d="M12 22c2.573 0 4.93-.964 6.705-2.54l-3.097-2.619A6 6 0 0 1 12 18a5.999 5.999 0 0 1-5.617-3.977L3.07 16.453A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M21.805 10.023H12v4h5.617a6.02 6.02 0 0 1-2.009 2.818l3.097 2.619C20.267 17.793 22 15.133 22 12c0-.663-.065-1.31-.195-1.977z" fill="#FBBC05"/></svg>
+            </span>
+          </div>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            "Have your event a truly memorable one. Try Earviem's Catering Services. It offers you also a worry-free party."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-gold rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">TO</div>
+            <div>
+              <div class="font-semibold text-dark text-sm">Tina Ore</div>
+              <div class="text-gray-400 text-xs">Google Maps</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ylon Permejo -->
+        <div class="bg-white rounded-3xl p-8 testimonial-card fade-in">
+          <div class="flex items-center gap-1 mb-4">
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <span class="ml-auto">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" aria-label="Google review" fill="none"><path d="M21.805 10.023H12v4h5.617c-.52 2.476-2.71 4-5.617 4a6 6 0 1 1 3.834-10.613l2.895-2.895A10 10 0 1 0 12 22c5.523 0 10-4.477 10-10 0-.663-.065-1.31-.195-1.977z" fill="#4285F4"/><path d="M3.153 7.345l3.286 2.41A6.001 6.001 0 0 1 12 6c1.453 0 2.776.52 3.796 1.373l2.895-2.895A10 10 0 0 0 3.153 7.345z" fill="#EA4335"/><path d="M12 22c2.573 0 4.93-.964 6.705-2.54l-3.097-2.619A6 6 0 0 1 12 18a5.999 5.999 0 0 1-5.617-3.977L3.07 16.453A10 10 0 0 0 12 22z" fill="#34A853"/><path d="M21.805 10.023H12v4h5.617a6.02 6.02 0 0 1-2.009 2.818l3.097 2.619C20.267 17.793 22 15.133 22 12c0-.663-.065-1.31-.195-1.977z" fill="#FBBC05"/></svg>
+            </span>
+          </div>
+          <p class="text-gray-600 leading-relaxed mb-6">
+            "Delicious foods and Quality Service."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">YP</div>
+            <div>
+              <div class="font-semibold text-dark text-sm">Ylon Permejo</div>
+              <div class="text-gray-400 text-xs">Local Guide · Google Maps</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="py-20 bg-primary relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute -top-20 -left-20 w-96 h-96 bg-white rounded-full"></div>
+      <div class="absolute -bottom-20 -right-20 w-96 h-96 bg-white rounded-full"></div>
+    </div>
+    <div class="relative max-w-3xl mx-auto px-6 text-center fade-in">
+      <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">
+        Ready to Plan Your Dream Event?
+      </h2>
+      <p class="text-red-200 text-lg mb-10 leading-relaxed">
+        Let's create something delicious together. Get in touch today and receive a free personalized menu consultation.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contact" class="btn-gold px-8 py-4 rounded-2xl text-base font-semibold cursor-pointer inline-block">
+          Get a Free Quote
+        </a>
+        <a href="https://www.facebook.com/bienhernandez1030" target="_blank" rel="noopener noreferrer" class="btn-outline px-8 py-4 rounded-2xl text-base font-semibold cursor-pointer inline-flex items-center gap-2 border-white text-white hover:bg-white hover:text-dark">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+          Message on Facebook
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+        <!-- Info -->
+        <div class="fade-in">
+          <span class="text-primary text-sm font-semibold uppercase tracking-widest">Get In Touch</span>
+          <h2 class="text-4xl md:text-5xl font-bold text-dark mt-3 mb-6">
+            Let's Make Your <span class="text-primary">Event Special</span>
+          </h2>
+          <p class="text-gray-600 text-lg leading-relaxed mb-10">
+            Send us a message and we'll get back to you within 24 hours with a personalized quote and menu suggestions.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-dark">Location</div>
+                <div class="text-gray-500 text-sm mt-1">Valenzuela City, Metro Manila<br/>Serving NCR and nearby provinces</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-dark">Phone / Viber</div>
+                <div class="text-gray-500 text-sm mt-1">Available via Facebook Messenger<br/>or message us below</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold text-dark">Hours</div>
+                <div class="text-gray-500 text-sm mt-1">Monday – Saturday: 8AM – 8PM<br/>Sunday: By appointment</div>
+              </div>
+            </div>
+
+            <a href="https://www.facebook.com/bienhernandez1030" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl font-semibold transition-colors duration-200 cursor-pointer text-sm">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+              Message Us on Facebook
+            </a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-cream rounded-3xl p-8 fade-in">
+          <h3 class="text-2xl font-bold text-dark mb-6">Book a Free Consultation</h3>
+          <form id="contactForm" class="space-y-5" novalidate>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="firstName" class="block text-sm font-medium text-dark mb-2">First Name *</label>
+                <input type="text" id="firstName" name="firstName" required autocomplete="given-name"
+                  class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                  placeholder="Maria" />
+              </div>
+              <div>
+                <label for="lastName" class="block text-sm font-medium text-dark mb-2">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" required autocomplete="family-name"
+                  class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                  placeholder="Santos" />
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-dark mb-2">Email Address *</label>
+              <input type="email" id="email" name="email" required autocomplete="email"
+                class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                placeholder="maria@email.com" />
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-medium text-dark mb-2">Phone / Viber</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel"
+                class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200"
+                placeholder="09XX XXX XXXX" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="eventType" class="block text-sm font-medium text-dark mb-2">Event Type *</label>
+                <select id="eventType" name="eventType" required
+                  class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-dark focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 cursor-pointer">
+                  <option value="">Select event...</option>
+                  <option value="wedding">Wedding / Reception</option>
+                  <option value="birthday">Birthday / Debut</option>
+                  <option value="corporate">Corporate Event</option>
+                  <option value="baptism">Baptism / Christening</option>
+                  <option value="fiesta">Fiesta / Reunion</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="guestCount" class="block text-sm font-medium text-dark mb-2">Guest Count *</label>
+                <select id="guestCount" name="guestCount" required
+                  class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-dark focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 cursor-pointer">
+                  <option value="">Estimate...</option>
+                  <option value="50-100">50 – 100</option>
+                  <option value="100-200">100 – 200</option>
+                  <option value="200-300">200 – 300</option>
+                  <option value="300+">300+</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="eventDate" class="block text-sm font-medium text-dark mb-2">Event Date</label>
+              <input type="date" id="eventDate" name="eventDate"
+                class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-dark focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 cursor-pointer" />
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-dark mb-2">Message / Special Requests</label>
+              <textarea id="message" name="message" rows="4"
+                class="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-dark placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 resize-none"
+                placeholder="Tell us about your event, preferred menu, theme, or any special requests..."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn"
+              class="btn-primary w-full py-4 rounded-2xl font-semibold text-sm cursor-pointer flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              </svg>
+              Send My Inquiry
+            </button>
+
+            <div id="formSuccess" class="hidden bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 text-sm text-center">
+              Thank you! We've received your inquiry and will get back to you within 24 hours.
+            </div>
+            <div id="formError" class="hidden bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-sm text-center">
+              Please fill in all required fields before submitting.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-dark text-white pt-16 pb-8">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-10 mb-12">
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="logo.jpg" alt="Earviem's Catering Services logo" class="w-10 h-10 rounded-full object-cover border-2 border-primary flex-shrink-0" />
+            <div>
+              <div class="font-heading text-base font-bold">Earviem's Catering Services</div>
+              <div class="text-red-400 text-xs">Valenzuela, Metro Manila</div>
+            </div>
+          </div>
+          <p class="text-white/60 text-sm leading-relaxed max-w-sm">
+            Bringing exceptional Filipino and international cuisine to your most cherished celebrations. Every bite, a memory.
+          </p>
+          <div class="flex gap-3 mt-6">
+            <a href="https://www.facebook.com/bienhernandez1030" target="_blank" rel="noopener noreferrer"
+              class="w-10 h-10 bg-white/10 hover:bg-blue-600 rounded-xl flex items-center justify-center transition-colors duration-200 cursor-pointer"
+              aria-label="Visit our Facebook page">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-semibold text-sm uppercase tracking-widest text-white/60 mb-4">Quick Links</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#about" class="text-white/70 hover:text-gold transition-colors duration-200 cursor-pointer">About Us</a></li>
+            <li><a href="#services" class="text-white/70 hover:text-gold transition-colors duration-200 cursor-pointer">Our Services</a></li>
+            <li><a href="#packages" class="text-white/70 hover:text-gold transition-colors duration-200 cursor-pointer">Packages</a></li>
+            <li><a href="#gallery" class="text-white/70 hover:text-gold transition-colors duration-200 cursor-pointer">Gallery</a></li>
+            <li><a href="#contact" class="text-white/70 hover:text-gold transition-colors duration-200 cursor-pointer">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="font-semibold text-sm uppercase tracking-widest text-white/60 mb-4">Services</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="text-white/70">Weddings & Receptions</li>
+            <li class="text-white/70">Birthdays & Debuts</li>
+            <li class="text-white/70">Corporate Events</li>
+            <li class="text-white/70">Baptisms & Christenings</li>
+            <li class="text-white/70">Fiestas & Reunions</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-white/40 text-xs">
+          &copy; 2026 Earviem's Catering Services. All rights reserved.
+        </p>
+        <p class="text-white/40 text-xs">Valenzuela City, Metro Manila, Philippines</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING MESSENGER BUTTON ===== -->
+  <a href="https://m.me/bienhernandez1030" target="_blank" rel="noopener noreferrer"
+    aria-label="Chat with us on Messenger"
+    class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-white rounded-full shadow-2xl border border-gray-100 pl-4 pr-5 py-3 cursor-pointer group"
+    style="transition: box-shadow 200ms ease, transform 200ms ease;"
+    onmouseenter="this.style.transform='translateY(-3px)';this.style.boxShadow='0 24px 48px rgba(0,0,0,0.18)'"
+    onmouseleave="this.style.transform='';this.style.boxShadow=''">
+    <!-- Messenger gradient icon -->
+    <div class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, #00B2FF 0%, #006AFF 60%, #9B59B6 100%);">
+      <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.929 1.446 5.547 3.72 7.268V22l3.357-1.844c.897.248 1.847.381 2.923.381 5.523 0 10-4.145 10-9.243C22 6.145 17.523 2 12 2zm1.007 12.44l-2.548-2.72-4.97 2.72 5.467-5.804 2.61 2.72 4.91-2.72-5.47 5.804z"/>
+      </svg>
+    </div>
+    <span class="text-sm font-semibold text-gray-800 leading-none">Message Us</span>
+  </a>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let isOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      isOpen = !isOpen;
+      mobileMenu.classList.toggle('hidden', !isOpen);
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      bar1.style.transform = isOpen ? 'rotate(45deg) translate(4px, 4px)' : '';
+      bar2.style.opacity = isOpen ? '0' : '1';
+      bar3.style.transform = isOpen ? 'rotate(-45deg) translate(4px, -4px)' : '';
+    });
+
+    function closeMobile() {
+      isOpen = false;
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      bar1.style.transform = '';
+      bar2.style.opacity = '1';
+      bar3.style.transform = '';
+    }
+
+    // Fade-in on scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    faders.forEach(el => observer.observe(el));
+
+    // Contact form
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formSuccess = document.getElementById('formSuccess');
+    const formError = document.getElementById('formError');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.add('hidden');
+      formError.classList.add('hidden');
+
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName  = document.getElementById('lastName').value.trim();
+      const email     = document.getElementById('email').value.trim();
+      const phone     = document.getElementById('phone').value.trim();
+      const eventType = document.getElementById('eventType').value;
+      const guestCount= document.getElementById('guestCount').value;
+      const eventDate = document.getElementById('eventDate').value;
+      const message   = document.getElementById('message').value.trim();
+
+      if (!firstName || !lastName || !email || !eventType || !guestCount) {
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      const subject = encodeURIComponent(`Catering Inquiry – ${eventType} (${guestCount} guests)`);
+      const body = encodeURIComponent(
+        `Hello Earviem's Catering Services,\n\n` +
+        `I would like to inquire about catering for my event.\n\n` +
+        `--- INQUIRY DETAILS ---\n` +
+        `Name:        ${firstName} ${lastName}\n` +
+        `Email:       ${email}\n` +
+        `Phone/Viber: ${phone || 'Not provided'}\n` +
+        `Event Type:  ${eventType}\n` +
+        `Guest Count: ${guestCount}\n` +
+        `Event Date:  ${eventDate || 'Not specified'}\n\n` +
+        `Message / Special Requests:\n${message || 'None'}\n\n` +
+        `Looking forward to hearing from you!\n\n` +
+        `${firstName} ${lastName}`
+      );
+
+      window.location.href = `mailto:ianhernandez77@yahoo.com?subject=${subject}&body=${body}`;
+
+      form.reset();
+      formSuccess.classList.remove('hidden');
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.classList.add('shadow-xl');
+      } else {
+        navbar.classList.remove('shadow-xl');
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
